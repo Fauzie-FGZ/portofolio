@@ -1,0 +1,5 @@
+[
+{"title":"Logo Kopi Senja","cat":"Logo","year":"2025","client":"Kopi Senja (contoh)","desc":"Contoh proyek. Ganti lewat admin.html atau edit file ini.","challenge":"Logo harus terbaca di cup kecil dan stiker.","solution":"Bentuk geometris sederhana dengan dua warna.","duration":"3 hari","software":"CorelDRAW","fonts":"Archivo Black + Space Mono","colors":["#f5534b","#111111","#f3ecdd"],"img":""},
+{"title":"Poster Gigs Malam","cat":"Poster","year":"2024","client":"Komunitas Musik (contoh)","desc":"Contoh poster acara musik.","challenge":"Informasi padat dalam satu halaman.","solution":"Hierarki tipografi tegas dan grid kaku.","duration":"2 hari","software":"Photoshop","fonts":"Archivo Black","colors":["#e8c547","#111111","#ffffff"],"img":""},
+{"title":"Label Kemasan Sambal","cat":"Packaging","year":"2023","client":"UMKM Lokal (contoh)","desc":"Contoh label kemasan siap cetak.","challenge":"Warna harus konsisten setelah dicetak.","solution":"Pengecekan file dan profil warna sebelum produksi.","duration":"5 hari","software":"CorelDRAW, Illustrator","fonts":"Space Mono","colors":["#c8372d","#f3ecdd","#111111"],"img":""}
+]
