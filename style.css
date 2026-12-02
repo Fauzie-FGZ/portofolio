@@ -67,3 +67,4 @@ nav.open{animation:dr .25s steps(5)}@keyframes dr{from{transform:translateY(-12p
 #sp{position:absolute;left:0;bottom:-2px;height:4px;width:0;background:var(--red)}
 .card.win{transition:transform .15s,box-shadow .15s}.card.win:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
 @media(prefers-reduced-motion){.js .rv{transition:none;opacity:1;transform:none}.art b{animation:none}}
+.fc .tab{display:block;width:fit-content}.fc b{display:block;margin-bottom:4px}

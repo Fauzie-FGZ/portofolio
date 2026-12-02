@@ -1,5 +1,5 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const CATS=['Logo','Poster','Banner','Flyer','Business Card','Photo Manipulation','Social Media','Packaging','UI Design'];
+const CATS=['Logo','Poster','Banner','Flyer','Business Card','Photo Manipulation','Social Media','Packaging'];
 const SK=[['Adobe Photoshop',85],['CorelDRAW',85],['Adobe Illustrator',35],['Blender',35],['After Effects',35],['Premiere Pro',35]];
 const TL=[['2019','Awal konten kreator','Membuat dan mengembangkan konten YouTube dengan kategori gaming, sekaligus mengenal proses pembuatan konten digital.'],['2021','Bergabung dengan SAE Digital Printing','Mulai mengenal dunia digital printing, desain grafis, dan proses produksi percetakan.'],['2022','Pengembangan Skill Design','Mulai mengembangkan kemampuan membuat desain dari nol menggunakan software desain grafis.'],['2023','Prepress & Persiapan Produksi','Mendalami proses pengolahan file, pengaturan ukuran, dan persiapan desain sebelum dicetak.'],['2024','Printing & Finishing','Memahami proses produksi, pengoperasian mesin, cutting sticker, dan finishing.'],['2025–2026','Pengalaman Profesional','Menggabungkan kemampuan desain dan produksi untuk menghasilkan artwork yang siap cetak.']];
 // boot
@@ -14,7 +14,7 @@ document.addEventListener('click',e=>{const w=e.target.closest('.win');if(!w)ret
 if(e.target.matches('[data-min]'))w.classList.toggle('min');
 if(e.target.matches('[data-x]')){if(w.closest('#md'))closeMd();else w.hidden=true}});
 // content
-$('#mq').innerHTML=('Logo · Poster · Branding · Packaging · UI Design · Photo Manipulation · Social Media · Banner · Flyer<em>✦</em>').repeat(8).replace(/ · /g,' · ');
+$('#mq').innerHTML=('Logo · Poster · Branding · Packaging · Photo Manipulation · Social Media · Banner · Flyer<em>✦</em>').repeat(8).replace(/ · /g,' · ');
 $('#sk').innerHTML=SK.map(([n,v])=>`<div class="sk"><div><span>${n}</span><span>${v}%</span></div><div class="bar"><i style="--w:${v}%"></i></div></div>`).join('');
 new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}}),{threshold:.3}).observe($('#sk'));
 $('#tl').innerHTML=TL.map(([y,t,d])=>`<div class="ti"><span class="yr">${y}</span><div class="card"><h3>${t}</h3><p>${d}</p></div></div>`).join('');

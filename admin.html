@@ -8,7 +8,7 @@
 <button class="tab on w" data-cursor="hover">▶ Publish</button></form></div><div id="st"></div>
 <h3 style="margin:26px 0 8px">Proyek yang ada</h3><div id="ls"></div></main>
 <script>
-const $=s=>document.querySelector(s),L=localStorage,CATS=['Logo','Poster','Banner','Flyer','Business Card','Photo Manipulation','Social Media','Packaging','UI Design'];
+const $=s=>document.querySelector(s),L=localStorage,CATS=['Logo','Poster','Banner','Flyer','Business Card','Photo Manipulation','Social Media','Packaging'];
 $('#c').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');['own','repo','br','tok'].forEach(k=>{if(L['a_'+k])$('#'+k).value=L['a_'+k]});
 const H=()=>({Authorization:'Bearer '+$('#tok').value,Accept:'application/vnd.github+json'}),U=p=>`https://api.github.com/repos/${$('#own').value}/${$('#repo').value}/contents/${p}`;
 const enc=s=>btoa(unescape(encodeURIComponent(s))),dec=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
