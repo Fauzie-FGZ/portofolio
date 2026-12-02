@@ -40,3 +40,13 @@ $('#zi').onclick=()=>zm(1.2);$('#zo').onclick=()=>zm(1/1.2);$('#zr').onclick=rs;
 V.addEventListener('wheel',e=>{e.preventDefault();zm(e.deltaY<0?1.15:.87)},{passive:false});
 S.onpointerdown=e=>{d=[e.clientX-x,e.clientY-y];S.setPointerCapture(e.pointerId)};S.onpointermove=e=>{if(d){x=e.clientX-d[0];y=e.clientY-d[1];ap()}};S.onpointerup=()=>d=null;
 addEventListener('keydown',e=>{if(V.classList.contains('open')){if(e.key==='Escape')V.classList.remove('open');else if(e.key==='+'||e.key==='=')zm(1.2);else if(e.key==='-')zm(1/1.2);else if(e.key==='0')rs()}else if(e.key==='Escape')closeMd()});
+// animasi scroll & menu
+document.documentElement.classList.add('js');
+const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('show');ro.unobserve(x.target)}}),{threshold:.12});
+const rv=()=>$$('.rv:not(.show)').forEach(e=>ro.observe(e));
+$$('section h2,section:not(#home) .win,.pf,.ti').forEach(e=>e.classList.add('rv'));rv();
+new MutationObserver(()=>{$$('#grid .card:not(.rv)').forEach((c,i)=>{c.classList.add('rv');c.style.transitionDelay=(i%4)*80+'ms'});rv()}).observe($('#grid'),{childList:true});
+const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)$$('nav a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section[id]').forEach(s=>so.observe(s));
+const sp=document.createElement('i');sp.id='sp';$('#top').append(sp);
+addEventListener('scroll',()=>sp.style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%',{passive:true});

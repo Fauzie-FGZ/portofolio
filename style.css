@@ -58,4 +58,12 @@ footer{border-top:4px solid var(--ink);display:flex;justify-content:space-betwee
 @media(max-width:800px){.hero,.ab,.ct{grid-template-columns:1fr}.hero aside{border:0;border-bottom:2px dashed var(--ink)}.mbtn{display:block}
 nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:2px solid var(--ink);padding:12px 24px}nav.open{display:flex}
 .tl::before{left:12px}.ti,.ti:nth-child(even){width:100%;margin:0;padding:0 0 26px 38px;text-align:left}.ti::after,.ti:nth-child(even)::after{left:6px;right:auto}.ti .card::after{right:auto;left:-9px;border-width:0 0 2px 2px}}
-@media(prefers-reduced-motion){*{animation:none!important;transition:none!important}}
+/* animasi scroll & menu */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .6s steps(6),transform .6s steps(6)}
+.js .ti.rv{transform:translateX(-36px)}.js .ti:nth-child(even).rv{transform:translateX(36px)}
+.js .rv.show,.js .ti.rv.show,.js .ti:nth-child(even).rv.show{opacity:1;transform:none}
+nav a{background:linear-gradient(var(--red),var(--red)) 0 100%/0 3px no-repeat;transition:background-size .25s steps(5)}nav a:hover,nav a.act{background-size:100% 3px}nav a.act{color:var(--red)}
+nav.open{animation:dr .25s steps(5)}@keyframes dr{from{transform:translateY(-12px);opacity:0}}
+#sp{position:absolute;left:0;bottom:-2px;height:4px;width:0;background:var(--red)}
+.card.win{transition:transform .15s,box-shadow .15s}.card.win:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+@media(prefers-reduced-motion){.js .rv{transition:none;opacity:1;transform:none}.art b{animation:none}}
