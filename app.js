@@ -3,8 +3,8 @@ const CATS=['Logo','Poster','Banner','Flyer','Business Card','Photo Manipulation
 const SK=[['Adobe Photoshop',85],['CorelDRAW',85],['Adobe Illustrator',35],['Blender',35],['After Effects',35],['Premiere Pro',35]];
 const TL=[['2019','Awal konten kreator','Membuat dan mengembangkan konten YouTube dengan kategori gaming, sekaligus mengenal proses pembuatan konten digital.'],['2021','Bergabung dengan SAE Digital Printing','Mulai mengenal dunia digital printing, desain grafis, dan proses produksi percetakan.'],['2022','Pengembangan Skill Design','Mulai mengembangkan kemampuan membuat desain dari nol menggunakan software desain grafis.'],['2023','Prepress & Persiapan Produksi','Mendalami proses pengolahan file, pengaturan ukuran, dan persiapan desain sebelum dicetak.'],['2024','Printing & Finishing','Memahami proses produksi, pengoperasian mesin, cutting sticker, dan finishing.'],['2025–2026','Pengalaman Profesional','Menggabungkan kemampuan desain dan produksi untuk menghasilkan artwork yang siap cetak.']];
 // boot
-$('#bootart').append($('#dsg').cloneNode(true));
-{let p=0;const t=setInterval(()=>{p=Math.min(100,p+Math.ceil(Math.random()*7));$('#pct').textContent=String(p).padStart(3,'0')+'%';$('#bar').style.width=p+'%';if(p>=100){clearInterval(t);setTimeout(()=>$('#boot').classList.add('off'),300)}},70)}
+{const k=$('#dsg').cloneNode(true);k.removeAttribute('id');$('#bootart').append(k)}
+{let p=0;const t=setInterval(()=>{p=Math.min(100,p+Math.ceil(Math.random()*7));$('#pct').textContent=String(p).padStart(3,'0')+'%';$('#bar').style.width=p+'%';if(p>=100){clearInterval(t);setTimeout(()=>$('#boot').classList.add('off'),300);setTimeout(()=>$('#boot').remove(),900)}},70)}
 // cursor
 if(matchMedia('(hover:hover)').matches){document.body.classList.add('cc');const c=$('#cur');
 addEventListener('mousemove',e=>{c.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;c.classList.toggle('h',!!e.target.closest('a,button,summary,[data-cursor=hover],.card'))});
@@ -43,11 +43,11 @@ S.onpointerdown=e=>{d=[e.clientX-x,e.clientY-y];S.setPointerCapture(e.pointerId)
 addEventListener('keydown',e=>{if(V.classList.contains('open')){if(e.key==='Escape')V.classList.remove('open');else if(e.key==='+'||e.key==='=')zm(1.2);else if(e.key==='-')zm(1/1.2);else if(e.key==='0')rs()}else if(e.key==='Escape')closeMd()});
 // animasi scroll & menu
 document.documentElement.classList.add('js');
-const ro=new IntersectionObserver(es=>es.forEach(x=>{x.target.classList.toggle('show',x.isIntersecting)}),{threshold:.12});
+const ro=new IntersectionObserver(es=>es.forEach(x=>{x.target.classList.toggle('show',x.isIntersecting)}),{threshold:0,rootMargin:'0px 0px -12% 0px'});
 const rv=()=>$$('.rv:not(.show)').forEach(e=>ro.observe(e));
 $$('section h2,section:not(#home) .win,.pf,.ti').forEach(e=>e.classList.add('rv'));rv();
 new MutationObserver(()=>{$$('#grid .card:not(.rv)').forEach((c,i)=>{c.classList.add('rv');c.style.transitionDelay=(i%4)*80+'ms'});rv()}).observe($('#grid'),{childList:true});
 const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)$$('nav a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 $$('section[id]').forEach(s=>so.observe(s));
 const sp=document.createElement('i');sp.id='sp';$('#top').append(sp);
-addEventListener('scroll',()=>sp.style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%',{passive:true});
+let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=1;requestAnimationFrame(()=>{sp.style.transform='scaleX('+scrollY/(document.documentElement.scrollHeight-innerHeight)+')';tk=0})},{passive:true});
