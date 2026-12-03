@@ -3,6 +3,7 @@ const CATS=['Logo','Poster','Banner','Flyer','Business Card','Photo Manipulation
 const SK=[['Adobe Photoshop',85],['CorelDRAW',85],['Adobe Illustrator',35],['Blender',35],['After Effects',35],['Premiere Pro',35]];
 const TL=[['2019','Awal konten kreator','Membuat dan mengembangkan konten YouTube dengan kategori gaming, sekaligus mengenal proses pembuatan konten digital.'],['2021','Bergabung dengan SAE Digital Printing','Mulai mengenal dunia digital printing, desain grafis, dan proses produksi percetakan.'],['2022','Pengembangan Skill Design','Mulai mengembangkan kemampuan membuat desain dari nol menggunakan software desain grafis.'],['2023','Prepress & Persiapan Produksi','Mendalami proses pengolahan file, pengaturan ukuran, dan persiapan desain sebelum dicetak.'],['2024','Printing & Finishing','Memahami proses produksi, pengoperasian mesin, cutting sticker, dan finishing.'],['2025–2026','Pengalaman Profesional','Menggabungkan kemampuan desain dan produksi untuk menghasilkan artwork yang siap cetak.']];
 // boot
+$('#bootart').append($('#dsg').cloneNode(true));
 {let p=0;const t=setInterval(()=>{p=Math.min(100,p+Math.ceil(Math.random()*7));$('#pct').textContent=String(p).padStart(3,'0')+'%';$('#bar').style.width=p+'%';if(p>=100){clearInterval(t);setTimeout(()=>$('#boot').classList.add('off'),300)}},70)}
 // cursor
 if(matchMedia('(hover:hover)').matches){document.body.classList.add('cc');const c=$('#cur');
@@ -16,7 +17,7 @@ if(e.target.matches('[data-x]')){if(w.closest('#md'))closeMd();else w.hidden=tru
 // content
 $('#mq').innerHTML=('Logo · Poster · Branding · Packaging · Photo Manipulation · Social Media · Banner · Flyer<em>✦</em>').repeat(8).replace(/ · /g,' · ');
 $('#sk').innerHTML=SK.map(([n,v])=>`<div class="sk"><div><span>${n}</span><span>${v}%</span></div><div class="bar"><i style="--w:${v}%"></i></div></div>`).join('');
-new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}}),{threshold:.3}).observe($('#sk'));
+new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('in',x.isIntersecting)),{threshold:.3}).observe($('#sk'));
 $('#tl').innerHTML=TL.map(([y,t,d])=>`<div class="ti"><span class="yr">${y}</span><div class="card"><h3>${t}</h3><p>${d}</p></div></div>`).join('');
 $('#fm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),t=`Halo Fauzie, saya ${f.get('n')} (${f.get('e')}).\nSubjek: ${f.get('s')}\n${f.get('m')}`;open('https://wa.me/6281574160750?text='+encodeURIComponent(t),'_blank')};
 // portfolio
@@ -42,7 +43,7 @@ S.onpointerdown=e=>{d=[e.clientX-x,e.clientY-y];S.setPointerCapture(e.pointerId)
 addEventListener('keydown',e=>{if(V.classList.contains('open')){if(e.key==='Escape')V.classList.remove('open');else if(e.key==='+'||e.key==='=')zm(1.2);else if(e.key==='-')zm(1/1.2);else if(e.key==='0')rs()}else if(e.key==='Escape')closeMd()});
 // animasi scroll & menu
 document.documentElement.classList.add('js');
-const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('show');ro.unobserve(x.target)}}),{threshold:.12});
+const ro=new IntersectionObserver(es=>es.forEach(x=>{x.target.classList.toggle('show',x.isIntersecting)}),{threshold:.12});
 const rv=()=>$$('.rv:not(.show)').forEach(e=>ro.observe(e));
 $$('section h2,section:not(#home) .win,.pf,.ti').forEach(e=>e.classList.add('rv'));rv();
 new MutationObserver(()=>{$$('#grid .card:not(.rv)').forEach((c,i)=>{c.classList.add('rv');c.style.transitionDelay=(i%4)*80+'ms'});rv()}).observe($('#grid'),{childList:true});
