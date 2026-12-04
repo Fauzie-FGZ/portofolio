@@ -3,9 +3,9 @@
 <style>main{max-width:760px;margin:30px auto;padding:0 16px}.g{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.w{grid-column:1/-1}#ls div{display:flex;justify-content:space-between;border-bottom:2px dashed #111;padding:6px 0}#st{margin-top:12px;font-weight:700}@media(max-width:600px){.g{grid-template-columns:1fr}}</style></head><body><main>
 <h2>Admin Portofolio</h2>
 <div class="win" style="margin-bottom:26px"><div class="tb"><span class="ttl">github.cfg</span></div><div class="bd g"><label>Username GitHub<input id="own"></label><label>Nama repo<input id="repo"></label><label>Branch<input id="br" value="main"></label><label>Token (fine-grained, akses Contents: Read &amp; write)<input id="tok" type="password"></label></div></div>
-<div class="win"><div class="tb"><span class="ttl">new-project.psd</span></div><form class="bd g" id="f"><label class="w">Gambar<input id="im" type="file" accept="image/*"></label><label>Judul<input id="t" required></label><label>Kategori<select id="c"></select></label><label>Tahun<input id="y" value="2026"></label><label>Klien<input id="cl"></label>
+<div class="win"><div class="tb"><span class="ttl" id="ft">new-project.psd</span></div><form class="bd g" id="f"><label class="w">Gambar<input id="im" type="file" accept="image/*"></label><label>Judul<input id="t" required></label><label>Kategori<select id="c"></select></label><label>Tahun<input id="y" value="2026"></label><label>Klien<input id="cl"></label>
 <label class="w">Deskripsi<textarea id="d" rows="3"></textarea></label><label class="w">Challenge<textarea id="ch" rows="2"></textarea></label><label class="w">Solution<textarea id="s" rows="2"></textarea></label><label>Durasi<input id="du"></label><label>Software<input id="sw"></label><label>Kombinasi font<input id="fo"></label><label>Warna (hex, pisah koma)<input id="co" placeholder="#f5534b, #111111"></label>
-<button class="tab on w" data-cursor="hover">▶ Publish</button></form></div><div id="st"></div>
+<button class="tab on w" id="sub" data-cursor="hover">▶ Publish</button><button type="button" class="tab w" id="cx" style="display:none;margin-top:10px" onclick="cancel()">Batal edit</button></form></div><div id="st"></div>
 <h3 style="margin:26px 0 8px">Proyek yang ada</h3><div id="ls"></div></main>
 <script>
 const $=s=>document.querySelector(s),L=localStorage,CATS=['Logo','Poster','Banner','Flyer','Business Card','Photo Manipulation','Social Media','Packaging'];
@@ -16,11 +16,17 @@ const msg=t=>$('#st').textContent=t,save=()=>['own','repo','br','tok'].forEach(k
 async function load(){const r=await fetch(U('projects.json')+'?ref='+$('#br').value,{headers:H()});if(!r.ok)throw Error('Gagal membaca projects.json ('+r.status+'). Periksa username, nama repo, branch, dan token.');const j=await r.json();return{sha:j.sha,list:JSON.parse(dec(j.content))}}
 async function put(p,content,sha,m){const r=await fetch(U(p),{method:'PUT',headers:H(),body:JSON.stringify({message:m,content,branch:$('#br').value,sha})});if(!r.ok)throw Error('Gagal menyimpan '+p+' ('+r.status+')')}
 const shrink=f=>new Promise(ok=>{const i=new Image;i.onload=()=>{const s=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85).split(',')[1])};i.src=URL.createObjectURL(f)});
-async function list(){try{const{list:l}=await load();$('#ls').innerHTML=l.map((p,i)=>`<div><span>${p.title} · ${p.cat}</span><button class="tab" onclick="del(${i})">Hapus</button></div>`).join('')||'Belum ada proyek.'}catch(e){}}
+async function list(){try{const{list:l}=await load();PL=l;$('#ls').innerHTML=l.map((p,i)=>`<div><span>${p.title} · ${p.cat}</span><span><button class="tab" onclick="edit(${i})">Edit</button> <button class="tab" onclick="del(${i})">Hapus</button></span></div>`).join('')||'Belum ada proyek.'}catch(e){}}
 async function del(i){if(!confirm('Hapus proyek ini?'))return;try{msg('Menghapus...');const{sha,list:l}=await load();l.splice(i,1);await put('projects.json',enc(JSON.stringify(l,null,2)),sha,'Hapus proyek');msg('Dihapus. Website ter-update sekitar 1 menit lagi.');list()}catch(e){msg(e.message)}}
-$('#f').onsubmit=async e=>{e.preventDefault();save();try{msg('Mengunggah...');const{sha,list:l}=await load();let img='';const f=$('#im').files[0];
-if(f){img='assets/'+Date.now()+'.jpg';await put(img,await shrink(f),undefined,'Tambah gambar')}
-l.unshift({title:$('#t').value,cat:$('#c').value,year:$('#y').value,client:$('#cl').value,desc:$('#d').value,challenge:$('#ch').value,solution:$('#s').value,duration:$('#du').value,software:$('#sw').value,fonts:$('#fo').value,colors:$('#co').value.split(',').map(x=>x.trim()).filter(Boolean),img});
-await put('projects.json',enc(JSON.stringify(l,null,2)),sha,'Tambah proyek: '+$('#t').value);msg('Terpublikasi. Website ter-update sekitar 1 menit lagi.');e.target.reset();list()}catch(er){msg(er.message)}};
+let ed=null,PL=[];
+const hd=()=>{$('#sub').textContent=ed?'▶ Simpan Perubahan':'▶ Publish';$('#cx').style.display=ed?'block':'none';$('#ft').textContent=ed?'edit-project.psd':'new-project.psd'};
+function edit(i){const p=PL[i];ed={t:p.title,img:p.img};const m={t:'title',c:'cat',y:'year',cl:'client',d:'desc',ch:'challenge',s:'solution',du:'duration',sw:'software',fo:'fonts'};for(const k in m)$('#'+k).value=p[m[k]]||'';$('#co').value=(p.colors||[]).join(', ');$('#im').value='';hd();msg('Mengedit "'+p.title+'". Pilih gambar baru hanya jika ingin menggantinya.');$('#f').scrollIntoView({behavior:'smooth'})}
+function cancel(){ed=null;$('#f').reset();hd();msg('')}
+$('#f').onsubmit=async e=>{e.preventDefault();save();try{msg('Menyimpan...');const{sha,list:l}=await load();let idx=-1;
+if(ed){idx=l.findIndex(x=>x.title===ed.t&&x.img===ed.img);if(idx<0)throw Error('Proyek asli tidak ditemukan (mungkin sudah berubah). Muat ulang halaman lalu coba lagi.')}
+let img=ed?ed.img:'';const f=$('#im').files[0];if(f){img='assets/'+Date.now()+'.jpg';await put(img,await shrink(f),undefined,'Tambah gambar')}
+const p={title:$('#t').value,cat:$('#c').value,year:$('#y').value,client:$('#cl').value,desc:$('#d').value,challenge:$('#ch').value,solution:$('#s').value,duration:$('#du').value,software:$('#sw').value,fonts:$('#fo').value,colors:$('#co').value.split(',').map(x=>x.trim()).filter(Boolean),img};
+if(ed)l[idx]=p;else l.unshift(p);
+await put('projects.json',enc(JSON.stringify(l,null,2)),sha,(ed?'Edit proyek: ':'Tambah proyek: ')+p.title);msg((ed?'Perubahan tersimpan':'Terpublikasi')+'. Website ter-update sekitar 1 menit lagi.');ed=null;e.target.reset();hd();list()}catch(er){msg(er.message)}};
 list();
 </script></body></html>
