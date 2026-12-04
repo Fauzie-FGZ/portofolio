@@ -1,5 +1,23 @@
 [
   {
+    "title": "BANNER YOUTUBE",
+    "cat": "Social Media",
+    "year": "2023",
+    "client": "Yasin",
+    "desc": "Zona Tengah (Safe Area Utama): Bagian tengah memuat elemen branding utama—yakni ikon monogram \"W\" berbingkai garis geometris dengan tulisan kecil \"WILL\" di bawahnya, diikuti tipografi tebal \"WILL\" dan tombol/badge \"SUBSCRIBE\" lengkap dengan ikon lonceng notifikasi. Di sisi kiri dan kanannya terdapat ilustrasi gamer (seorang pemain duduk di depan monitor memakai headset dan seorang pemain lain mengangkat trofi/piala dengan ekspresi senang), ditambah aksen panah (>>>>>) serta teks berulang \"WILL\".\n\nArea Atas dan Bawah (Full-Bleed / TV & Desktop Zone): Bagian atas dan bawah terlihat seperti template banner YouTube yang membagi area safe zone tengah dan area luar, menampilkan pola berulang dari ilustrasi gamer yang sama, teks \"WILL\" (baik solid maupun outline), simbol panah (<<<<<), tanda silang (xxxx), dan susunan titik (dot matrix).\n\nGaya Visual & Warna: Menggunakan gaya ilustrasi flat dengan outline gelap yang tipis, dipadukan warna latar merah/terakota dengan nuansa yang sedikit berbeda di area tengah dan atas-bawah, serta aksen krem/putih gading.",
+    "challenge": "- Banner kanal (seperti YouTube) tampil berbeda antara mobile, desktop, tablet, dan TV. Jika teks \"WILL\" atau tombol SUBSCRIBE diletakkan terlalu melebar atau terlalu tinggi/rendah, elemen penting bisa terpotong.\n\n-Mengulang kata \"WILL\", panah, titik, dan karakter gamer berkali-kali berisiko membuat mata penonton kelelahan dan mengalihkan fokus dari branding utama di tengah.\n\n-Menggambar ulang atau menempatkan beberapa pose karakter gamer dalam satu canvas sering menimbulkan perbedaan ketebalan garis (stroke weight), proporsi kepala/tangan, atau arah pencahayaan.\n\n-Pada layar ponsel, area banner terlihat cukup kecil. Teks yang terlalu tipis atau detail garis outline yang rapat bisa tampak kabur atau pecah.\n\n-Pada gambar terlihat pita tengah memiliki nuansa merah yang sedikit berbeda dari bagian atas dan bawah. Jika tidak disengaja, hal ini bisa terlihat seperti layer yang tidak menyatu atau color banding saat ekspor.",
+    "solution": "-Gunakan template ukuran banner resmi (misalnya 2560 x 1440 px) dan pasang guides khusus Safe Area di tengah (sekitar 1546 x 423 px). Pastikan logo utama, nama kanal, dan CTA berada di dalam zona aman tersebut, sementara ilustrasi/pola berulang mengisi area luar.\n\nTerapkan hierarki kontras dan transparansi/nilai warna. Kurangi kontras elemen latar (misalnya dengan menurunkan opacity atau memakai warna merah yang lebih menyatu dengan background) agar karakter dan teks utama di tengah langsung menonjol.\n\nSamakan ketebalan stroke di seluruh karakter dan ikon sejak awal, gunakan color swatch yang sama untuk kulit, baju, headset, dan bayangan, serta manfaatkan flip/mirror atau duplication secara terukur sebelum menyesuaikan pose.\n\n-Pilih font sans-serif tebal (bold/extrabold) untuk nama utama, hindari garis outline terlalu tipis pada elemen kecil, dan uji tampilan zoom-out atau preview ukuran kecil sebelum export.\n\n-Pastikan layer background utama menyatu dengan rapi (kecuali memang sengaja dibuat panel/strip sebagai guide visual), gunakan mode warna RGB untuk kebutuhan digital/layar, dan ekspor dalam format PNG berkualitas tinggi agar gradasi/warna solid tetap bersih tanpa artefak kompresi berat.",
+    "duration": "1 Minggu",
+    "software": "Corel Draw",
+    "fonts": "Bold Slab-Serif & Geometric Sans-Serif",
+    "colors": [
+      "#DA4B41",
+      "#C9443B",
+      "#F6EFEA"
+    ],
+    "img": "assets/1796348946741.jpg"
+  },
+  {
     "title": "Lamborghini Aventador - Vector",
     "cat": "Poster",
     "year": "2023",
