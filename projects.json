@@ -1,5 +1,23 @@
 [
   {
+    "title": "Lamborghini Aventador - Vector",
+    "cat": "Logo",
+    "year": "2023",
+    "client": "Personal",
+    "desc": "Gambar ini menampilkan komposisi ilustrasi vektor bergaya flat/cel-shaded bertema supercar Lamborghini Aventador yang disusun secara vertikal di atas latar belakang putih bersih, dengan tanda tangan tipografi \"Create By Zie\" di sudut kanan bawah.\n\nSecara visual, desain ini terbagi menjadi dua bagian utama dengan konsep split-panel (panel terbelah) dan breakout (objek keluar dari bingkai):\n- Bagian Atas (Versi Berwarna): Menampilkan bodi mobil berwarna abu-abu metalik/keperakan dengan aksen merah tipis di bagian splitter depan dan side skirt, side marker oranye, kaca gelap, serta velg hitam palang ganda. Di belakangnya terdapat bingkai gelap tebal yang terbelah dua—menyorot close-up lampu depan serta bodi samping/belakang—sementara keseluruhan mobil penuh muncul menembus keluar batas bingkai.\n\n-Bagian Bawah (Versi Line Art / Garis Kontur): Menampilkan komposisi yang serupa namun dalam bentuk outline hitam-putih tanpa isian warna solid, memperlihatkan detail garis bodi, sudut aerodinamis, dan jeruji velg secara lebih teknis dan bersih.",
+    "challenge": "- Mobil seperti Lamborghini memiliki banyak garis lipatan tajam (sharp creases), air intake bersudut, dan lengkungan bodi yang kompleks. Jika menggunakan auto-trace mentah, hasilnya sering bergerigi atau berantakan; jika menggunakan Pen Tool manual terlalu banyak titik (anchor points), kurva bisa terlihat kaku.\n\n-Velg multi-spoke dengan cakram rem di baliknya memakan waktu lama bila digambar satu per satu secara manual dan rentan tidak simetris.\n\n-Saat membuat dua versi (berwarna dan line art) dalam satu poster, perbedaan ketebalan garis atau pergeseran objek antar-panel bisa membuat komposisi terasa tidak selaras.\n\n-Menggabungkan kotak pembatas terbelah dengan objek utama yang keluar bingkai mudah membuat mata penonton bingung atau terasa penuh sesak (crowded).\n\nJika poster ini ditujukan untuk cetak fisik, kesalahan mode warna atau resolusi elemen raster/efek bisa membuat hasil cetak kurang tajam atau warnanya bergeser.",
+    "solution": "-Pen Tool dengan prinsip minimum anchor points—letakkan titik kontrol di puncak lengkungan dan sudut utama saja, lalu sesuaikan handle agar transisi antara garis lurus dan kurva tetap mulus. Pisahkan layer antara garis luar (stroke), shading blok warna (cel-shading), dan detail kecil (lampu, emblem, ventilasi).\n\n-Gambar satu unit jeruji atau segmen pola velg secara presisi, lalu manfaatkan fitur Rotate Tool (dengan titik pusat di as roda + Copy + Ctrl+D / Cmd+D) atau Symbol/Clone agar jarak dan sudut antarjeruji konsisten.\n\n-Bangun terlebih dahulu master line art yang rapi dan tertutup (closed paths), lalu duplikasi layer-nya untuk membuat versi berwarna di atas atau di bawah line art. Gunakan Clipping Mask atau Shape Builder untuk mengisi area bayangan (highlight dan shadow) tanpa merusak garis utama.\n\n- Atur hierarki kedalaman secara tegas—gunakan ketebalan stroke bingkai yang kontras (misalnya warna gelap pekat) dan beri ruang napas (whitespace) yang cukup di sekitar tepi poster. Pastikan bagian yang menembus bingkai memang bagian hero yang ingin ditonjolkan.\n\n-Kerjakan desain utama berbasis vektor murni dengan ukuran kanvas sesuai kebutuhan cetak (misalnya A4 atau ukuran poster spesifik dengan bleed 3–5 mm), gunakan mode warna CMYK bila langsung masuk alur cetak offset/digital print tertentu (atau konversi secara terkontrol dari RGB dengan proofing warna), dan pastikan teks tanda tangan dikonversi menjadi outlines/curves sebelum ekspor.",
+    "duration": "2 Bulan 1 Hari",
+    "software": "Corel Draw",
+    "fonts": "-",
+    "colors": [
+      "#9FA8B2",
+      "#C8372D",
+      "#26332F"
+    ],
+    "img": ""
+  },
+  {
     "title": "BMW GT3 GTR - VECTOR",
     "cat": "Poster",
     "year": "2025",
