@@ -75,3 +75,10 @@ nav.open{animation:dr .25s steps(5)}@keyframes dr{from{transform:translateY(-12p
 @keyframes lf{to{transform:translateY(-9px)}}
 .pf{max-width:320px}.pfi{display:block;width:100%;height:auto;border:2px solid var(--ink)}.since{display:block;margin-top:8px;text-align:center;font-size:12px}
 .ct .sum{border:0;margin:0;padding:0}.ct .sum dd a{display:block}.ct .sum div{margin-bottom:8px}
+/* v3: perbaikan tampilan mobile (halaman melebar ke kanan) */
+html,body{max-width:100%}body{overflow-x:hidden}
+.tb .ttl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero>*,.ab>*,.ct>*{min-width:0}.sum dd{min-width:0;overflow-wrap:anywhere}.sum dt{flex:none}
+@media(max-width:800px){.hero,.ab,.ct{grid-template-columns:minmax(0,1fr)}
+.js .ti.rv,.js .ti:nth-child(even).rv{transform:translateY(22px)}
+.ct .sum div{flex-direction:column;gap:0}.ct .sum dt{width:auto}}
